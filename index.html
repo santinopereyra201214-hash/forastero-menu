@@ -163,7 +163,7 @@ const M=[
  ]],
 ];
 const $=s=>document.querySelector(s);
-const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const fmt=n=>{n=Math.round(n*100)/100;return '$'+n.toLocaleString('es-AR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
 const all=[];M.forEach(([c,,,it])=>it.forEach(x=>{if(Array.isArray(x[2]))x[2].forEach(([z,p])=>all.push({cat:c,n:`${x[0]} ${z}`,g:x[0],z,p}));else all.push({cat:c,n:x[0],d:x[1],p:x[2],t:x[3]})}));
 const cart={};let cat='Todo',pago='Efectivo';
 function chips(){$('#chips').innerHTML=['Todo',...M.map(x=>x[0])].map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('')}
