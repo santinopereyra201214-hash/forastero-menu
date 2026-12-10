@@ -45,7 +45,11 @@ section{padding-top:6px}
 .head h2{font-size:28px;line-height:1}
 .head small{font-size:12.5px;color:var(--mut)}
 .ban{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:6px;margin-bottom:6px}
-.ban.tall{aspect-ratio:16/10}
+.ban.tall{aspect-ratio:auto;max-height:520px;object-fit:contain;background:#000}
+.szs{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.sz{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 6px 6px 10px;font-size:13px;color:var(--mut)}
+.sz b{color:var(--ink);font-size:14.5px}
+.sz .add{padding:4px 12px;font-size:16px}
 .item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .item .tx{flex:1;min-width:0}
 .item h3{font-size:16px;font-weight:700}
@@ -124,14 +128,31 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid #444}
 
 <script>
 const WA='5492645082670';
-// [nombre, descripción, precio (0 = se confirma por WhatsApp), etiqueta]
+// [nombre, descripción, precio (0 = se confirma por WhatsApp; [[tamaño,precio],...] = varios tamaños), etiqueta]
 const M=[
+ ['Promos','Combos con papas','combo.jpg',[
+  ['Combo Forastero','1 Lomo Completo + papas fritas + 1 gaseosa 500 ml (Pepsi o 7Up).',19999.99,'Martes a jueves'],
+  ['Promo Lomo Completo con papas','Lomo Completo con porción de papas fritas.',18000,''],
+  ['Promo Lomo Especial con papas','Lomo Especial con porción de papas fritas.',17000,''],
+ ]],
  ['Lomos','Pan de la casa · lomo de ternera','lomo.jpg',[
   ['Lomo Común','Lomo de ternera, verduras frescas y aderezos.',15000,''],
   ['Lomo Especial','Lomo de ternera, queso, paleta, verduras frescas y aderezos.',15500,''],
   ['Lomo Completo','Lomo de ternera, queso, paleta, huevo, verduras frescas y aderezos.',15999.99,''],
   ['Lomo Forastero','Lomo de ternera, mayonesa de la casa, salsa barbacoa, queso cheddar y cebolla caramelizada.',18999.99,'De la casa'],
   ['Lomo Imbatible','Lomo de ternera, aderezos, panceta ahumada y abundante queso roquefort.',19499.99,''],
+ ]],
+ ['Panchos Gourmet','Chocos Calientes · Super o Hiper','panchos2.jpg',[
+  ['Pancho Clásico','Pan de la casa, salchicha 1° calidad, aderezos y papas pay.',[['Super',5000],['Hiper',6000]],''],
+  ['Pancho Bien Argentino','Pan de la casa, salchicha 1° calidad, aderezos a elección y salsa criollita.',[['Super',6000],['Hiper',7000]],''],
+  ['Pancho con Poncho','Pan de la casa, salchicha 1° calidad, envuelto en paleta y queso tybo, más aderezos.',[['Super',6000],['Hiper',7000]],''],
+  ['Pancho Fugazzetta','Pan de la casa, salchicha 1° calidad, cebolla caramelizada, aceitunas y aderezos.',[['Super',6300],['Hiper',7300]],''],
+  ['Pancho Bacon','Pan de la casa, barbacoa, panceta ahumada y cheddar.',[['Super',6700],['Hiper',8000]],''],
+ ]],
+ ['Papas','Para acompañar o compartir','papas.jpg',[
+  ['Papas fritas grandes','Porción grande de papas fritas.',8000,''],
+  ['Papas con cheddar y panceta','Papas fritas con cheddar y panceta.',13000,''],
+  ['Papas 4 quesos','Papas fritas con salsa de 4 quesos.',13500,''],
  ]],
  ['Pachata','Una locura de sabor','pachata.jpg',[
   ['Pachata','Pan de la casa, lomo de ternera, verduras frescas, mayonesa de la casa, huevo, queso tybo y paleta.',0,''],
@@ -140,34 +161,22 @@ const M=[
   ['Hamburguesa Clásica','Pan de la casa, 2 medallones de carne, verduras frescas, huevo, aderezos, queso tybo y paleta.',10499.99,''],
   ['Hamburguesa Cheddar','Pan de la casa, mayo de la casa, salsa barbacoa, cebolla caramelizada, panceta ahumada, doble medallón y cheddar.',0,''],
  ]],
- ['Pizzetas','','',[
-  ['Pizzetalomo','Pizzeta con lomo de ternera, huevo, verduras frescas, mayonesa de la casa, queso tybo y paleta.',0,''],
-  ['Pizzeta de muzzarella','Salsa de tomate y muzzarella.',0,''],
- ]],
- ['Panchos Gourmet','Chocos Calientes · tamaño gigante','panchos2.jpg',[
-  ['Pancho Clásico','',0,''],
-  ['Pancho Muzza','',0,''],
-  ['Pancho Fugazzetta','',0,''],
-  ['Pancho 4 Quesos','',0,''],
-  ['Pancho Bacon','',0,''],
-  ['Pancho Mexicano','',0,''],
-  ['Pancho con Poncho','',0,''],
-  ['Pancho Bien Argentino','',0,''],
- ]],
 ];
 const $=s=>document.querySelector(s);
 const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
-const all=[];M.forEach(([c,,,it])=>it.forEach(x=>all.push({cat:c,n:x[0],d:x[1],p:x[2],t:x[3]})));
+const all=[];M.forEach(([c,,,it])=>it.forEach(x=>{if(Array.isArray(x[2]))x[2].forEach(([z,p])=>all.push({cat:c,n:`${x[0]} ${z}`,g:x[0],z,p}));else all.push({cat:c,n:x[0],d:x[1],p:x[2],t:x[3]})}));
 const cart={};let cat='Todo',pago='Efectivo';
 function chips(){$('#chips').innerHTML=['Todo',...M.map(x=>x[0])].map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('')}
-function row(x){const q=cart[x.n]||0;return `<div class="item"><div class="tx"><h3>${x.n}${x.t?`<span class="tg">${x.t}</span>`:''}</h3>${x.d?`<div class="d">${x.d}</div>`:''}</div><div class="rt">${x.p?`<div class="p">${fmt(x.p)}</div>`:''}${q?`<div class="qty"><button data-m="${x.n}">−</button><span>${q}</span><button data-a="${x.n}">+</button></div>`:`<button class="add" data-a="${x.n}">Agregar</button>`}</div></div>`}
-function render(){let h='';M.forEach(([c,sub,img])=>{if(cat!=='Todo'&&cat!==c)return;h+=`<section id="s-${c}"><div class="head"><h2 class="d1">${c}</h2><small>${sub}</small></div>${img?`<img class="ban${c==='Panchos Gourmet'?' tall':''}" src="img/${img}" alt="${c}" loading="lazy">`:''}${all.filter(x=>x.cat===c).map(row).join('')}</section>`});$('#list').innerHTML=h;bar()}
+function ctl(n,lbl){const q=cart[n]||0;return q?`<div class="qty"><button data-m="${n}">−</button><span>${q}</span><button data-a="${n}">+</button></div>`:`<button class="add" data-a="${n}">${lbl||'Agregar'}</button>`}
+function row(x){return `<div class="item"><div class="tx"><h3>${x.n}${x.t?`<span class="tg">${x.t}</span>`:''}</h3>${x.d?`<div class="d">${x.d}</div>`:''}</div><div class="rt">${x.p?`<div class="p">${fmt(x.p)}</div>`:''}${ctl(x.n)}</div></div>`}
+function rowS(src){const v=all.filter(y=>y.g===src[0]);return `<div class="item"><div class="tx"><h3>${src[0]}</h3><div class="d">${src[1]}</div><div class="szs">${v.map(y=>`<div class="sz"><span>${y.z}</span><b>${fmt(y.p)}</b>${ctl(y.n,'+')}</div>`).join('')}</div></div></div>`}
+function render(){let h='';M.forEach(([c,sub,img,it])=>{if(cat!=='Todo'&&cat!==c)return;h+=`<section id="s-${c}"><div class="head"><h2 class="d1">${c}</h2><small>${sub}</small></div>${img?`<img class="ban${['Panchos Gourmet','Papas','Promos'].includes(c)?' tall':''}" src="img/${img}" alt="${c}" loading="lazy">`:''}${it.map(x=>Array.isArray(x[2])?rowS(x):row(all.find(y=>y.n===x[0]))).join('')}</section>`});$('#list').innerHTML=h;bar()}
 const sum=()=>all.reduce((a,x)=>a+(cart[x.n]||0)*x.p,0);
 const pend=()=>all.some(x=>cart[x.n]&&!x.p);
 function bar(){const n=Object.values(cart).reduce((a,b)=>a+b,0);const b=$('#cartbtn');b.classList.toggle('empty',!n);$('#cartlbl').textContent=n?`Ver pedido · ${n} ${n>1?'productos':'producto'}`:'Armá tu pedido';$('#carttot').textContent=n&&sum()?fmt(sum())+(pend()?' +':''):''}
 function sheet(){const it=all.filter(x=>cart[x.n]);if(!it.length){$('#sheet').classList.remove('on');return}
  $('#lines').innerHTML=it.map(x=>`<div class="line"><span>${x.n} <span class="q">×${cart[x.n]}</span></span><span>${x.p?fmt(x.p*cart[x.n]):''}</span></div>`).join('');
- $('#tot2').textContent=sum()?fmt(sum())+(pend()?' + panchos':''):'Te lo confirmamos';$('#sheet').classList.add('on')}
+ $('#tot2').textContent=sum()?fmt(sum())+(pend()?' + a confirmar':''):'Te lo confirmamos';$('#sheet').classList.add('on')}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-a]'),m=e.target.closest('[data-m]'),c=e.target.closest('[data-c]'),p=e.target.closest('#pago button');
  if(a){cart[a.dataset.a]=(cart[a.dataset.a]||0)+1;render();if($('#sheet').classList.contains('on'))sheet()}
  if(m){cart[m.dataset.m]--;if(!cart[m.dataset.m])delete cart[m.dataset.m];render();if($('#sheet').classList.contains('on'))sheet()}
