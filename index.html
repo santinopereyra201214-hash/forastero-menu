@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forastero Lomos · Menú y pedidos</title>
+<meta name="description" content="Lomos, hamburguesas y pizzetas en Valle Fértil. Solo delivery. Armá tu pedido y mandalo por WhatsApp.">
+<meta property="og:title" content="Forastero Lomos · Menú">
+<meta property="og:description" content="Armá tu pedido y mandalo por WhatsApp. Solo delivery, Valle Fértil.">
+<style>
+:root{--bg:#14110f;--card:#1f1a17;--line:#342c27;--ink:#f5efe8;--mut:#b4a99f;--acc:#f0a23a;--wa:#25a85a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:96px;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:58px;height:58px;border-radius:50%;background:var(--acc);color:#1a1208;display:grid;place-items:center;font-weight:900;font-size:26px;letter-spacing:-1px}
+.brand h1{font-size:24px;font-weight:900;letter-spacing:.5px;text-transform:uppercase}
+.brand p{color:var(--mut);font-size:13.5px;margin-top:2px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pill{font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mut)}
+.pill b{color:var(--ink)}
+.open.si{border-color:#2e6b44;color:#7fdca3}.open.no{color:var(--mut)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--mut)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#1a1208}
+section h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin:26px 0 10px}
+.item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item .tx{flex:1}
+.item h3{font-size:16.5px;font-weight:700}
+.tg{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:800;letter-spacing:.5px;padding:2px 6px;border-radius:3px;background:var(--acc);color:#1a1208;vertical-align:2px;text-transform:uppercase}
+.item .d{font-size:13.5px;color:var(--mut);line-height:1.4;margin-top:4px}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:104px}
+.p{font-weight:800;font-size:16.5px;white-space:nowrap}
+.p.c{font-size:13px;font-weight:600;color:var(--mut)}
+.add{border:1.5px solid var(--acc);color:var(--acc);border-radius:6px;padding:7px 14px;font-weight:700;font-size:14px}
+.qty{display:flex;align-items:center;background:var(--acc);color:#1a1208;border-radius:6px;font-weight:800}
+.qty button{padding:6px 12px;font-size:18px;font-weight:800}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:linear-gradient(transparent,var(--bg) 30%)}
+.bar .in{max-width:720px;margin:0 auto}
+.cartbtn{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--wa);color:#fff;font-weight:800;padding:15px 18px;border-radius:10px;font-size:15.5px}
+.cartbtn.empty{background:var(--card);color:var(--mut);border:1px solid var(--line)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:9}
+.sheet.on{display:flex}
+.box{background:var(--card);width:100%;max-width:720px;margin:0 auto;border-radius:16px 16px 0 0;padding:20px 18px 24px;max-height:88vh;overflow:auto}
+.box h3{display:flex;justify-content:space-between;align-items:center;font-size:19px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.line .q{color:var(--mut)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;padding:12px 0 4px}
+.box label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:var(--mut)}
+.box input,.box select,.box textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:var(--bg);color:var(--ink);font-family:inherit}
+.send{margin-top:18px;width:100%;background:var(--wa);color:#fff;font-weight:800;padding:15px;border-radius:10px;font-size:16px}
+.note{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
+footer{margin-top:36px;padding:22px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.6}
+footer a{color:var(--ink)}
+.demo{margin-top:10px;font-size:11.5px;opacity:.7}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="logo">F</div><div><h1>Forastero Lomos</h1><p>Lomos, hamburguesas y pizzetas · Valle Fértil, San Juan</p></div></div>
+  <div class="pills"><span class="pill"><b>Solo delivery</b> 🛵</span><span class="pill">Pedidos por <b>WhatsApp</b></span><span class="pill">Pagás en <b>efectivo o transferencia</b></span></div>
+</div></header>
+
+<nav><div class="wrap" id="chips"></div></nav>
+<main class="wrap" id="list"></main>
+
+<footer><div class="wrap">
+  <b style="color:var(--ink)">Forastero Lomos</b><br>Valle Fértil, San Juan · Solo delivery<br>
+  WhatsApp: <a href="https://wa.me/5492645082670">264 508-2670</a> · Instagram: <a href="https://instagram.com/lomos_forasteros_valle_fertil">@lomos_forasteros_valle_fertil</a>
+  <div class="demo">Muestra hecha por Nube y Corte. Los precios que faltan se completan con los reales.</div>
+</div></footer>
+
+<div class="bar"><div class="in"><button class="cartbtn empty" id="cartbtn"><span id="cartlbl">Elegí lo que querés pedir</span><span id="carttot"></span></button></div></div>
+
+<div class="sheet" id="sheet"><div class="box">
+  <h3>Tu pedido <button id="close" aria-label="Cerrar" style="font-size:26px;padding:0 4px">×</button></h3>
+  <div id="lines"></div>
+  <div class="tot"><span>Total</span><span id="tot2"></span></div>
+  <label for="nom">Tu nombre</label><input id="nom" placeholder="¿A nombre de quién?">
+  <label for="dir">Dirección de entrega</label><input id="dir" placeholder="Calle, número y alguna referencia">
+  <label for="pago">¿Cómo pagás?</label><select id="pago"><option>Efectivo</option><option>Transferencia</option></select>
+  <label for="obs">Aclaraciones (opcional)</label><input id="obs" placeholder="Ej: sin cebolla, cambio de $20.000">
+  <button class="send" id="send">Enviar pedido por WhatsApp</button>
+  <p class="note">Se abre WhatsApp con el pedido escrito. Te confirmamos demora y costo de envío.</p>
+</div></div>
+
+<script>
+const WA='5492645082670';
+const M=[
+ ['Lomos',[
+  ['Lomo Común','Lomo de ternera, verduras frescas y aderezos.',15000,''],
+  ['Lomo Especial','Lomo de ternera, queso, paleta, verduras frescas y aderezos.',15500,''],
+  ['Lomo Completo','Lomo de ternera, queso, paleta, huevo, verduras frescas y aderezos.',15999.99,'Clásico'],
+  ['Lomo Forastero','Lomo de ternera, mayonesa de la casa, salsa barbacoa, queso cheddar y cebolla caramelizada.',18999.99,'De la casa'],
+  ['Lomo Imbatible','Lomo de ternera, aderezos, panceta ahumada y abundante queso roquefort.',19499.99,''],
+  ['Pachata','Pan de la casa, lomo de ternera, verduras frescas, mayonesa de la casa, huevo, queso tybo y paleta.',0,''],
+ ]],
+ ['Hamburguesas',[
+  ['Hamburguesa Clásica','Pan de la casa, 2 medallones de carne, verduras frescas, huevo, aderezos, queso tybo y paleta.',10499.99,''],
+  ['Hamburguesa Cheddar','Pan de la casa, mayo de la casa, salsa barbacoa, cebolla caramelizada, panceta ahumada, doble medallón y cheddar.',0,'Doble'],
+ ]],
+ ['Pizzetas',[
+  ['Pizzetalomo','Pizzeta con lomo de ternera, huevo, verduras frescas, mayonesa de la casa, queso tybo y paleta.',0,''],
+  ['Pizzeta de muzzarella','Salsa y queso muzzarella.',0,''],
+ ]],
+];
+const $=s=>document.querySelector(s);
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const all=[];M.forEach(([c,it])=>it.forEach(x=>all.push({cat:c,n:x[0],d:x[1],p:x[2],t:x[3]})));
+const cart={};let cat='Todo';
+function chips(){$('#chips').innerHTML=['Todo',...M.map(x=>x[0])].map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('')}
+function row(x){const q=cart[x.n]||0;return `<div class="item"><div class="tx"><h3>${x.n}${x.t?`<span class="tg">${x.t}</span>`:''}</h3><div class="d">${x.d}</div></div><div class="rt">${x.p?`<div class="p">${fmt(x.p)}</div>`:'<div class="p c">Consultar</div>'}${q?`<div class="qty"><button data-m="${x.n}">−</button><span>${q}</span><button data-a="${x.n}">+</button></div>`:`<button class="add" data-a="${x.n}">Agregar</button>`}</div></div>`}
+function render(){let h='';M.forEach(([c])=>{if(cat!=='Todo'&&cat!==c)return;h+=`<section><h2>${c}</h2>${all.filter(x=>x.cat===c).map(row).join('')}</section>`});$('#list').innerHTML=h;bar()}
+const total=()=>all.reduce((a,x)=>a+(cart[x.n]||0)*x.p,0);
+function bar(){const n=Object.values(cart).reduce((a,b)=>a+b,0);const b=$('#cartbtn');b.classList.toggle('empty',!n);$('#cartlbl').textContent=n?`Ver pedido (${n})`:'Elegí lo que querés pedir';$('#carttot').textContent=n?fmt(total()):''}
+function sheet(){const it=all.filter(x=>cart[x.n]);if(!it.length){$('#sheet').classList.remove('on');return}
+ $('#lines').innerHTML=it.map(x=>`<div class="line"><span>${x.n} <span class="q">x${cart[x.n]}</span></span><span>${x.p?fmt(x.p*cart[x.n]):'a confirmar'}</span></div>`).join('');
+ $('#tot2').textContent=fmt(total())+(it.some(x=>!x.p)?' + a confirmar':'');$('#sheet').classList.add('on')}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]'),m=e.target.closest('[data-m]'),c=e.target.closest('[data-c]');
+ if(a){cart[a.dataset.a]=(cart[a.dataset.a]||0)+1;render();if($('#sheet').classList.contains('on'))sheet()}
+ if(m){cart[m.dataset.m]--;if(!cart[m.dataset.m])delete cart[m.dataset.m];render();if($('#sheet').classList.contains('on'))sheet()}
+ if(c){cat=c.dataset.c;chips();render()}});
+$('#cartbtn').onclick=()=>{if(Object.keys(cart).length)sheet()};
+$('#close').onclick=()=>$('#sheet').classList.remove('on');
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
+$('#send').onclick=()=>{const it=all.filter(x=>cart[x.n]);let t='¡Hola Forastero! Quiero pedir:\n\n'+it.map(x=>`• ${cart[x.n]} x ${x.n}${x.p?' ('+fmt(x.p*cart[x.n])+')':''}`).join('\n')+`\n\nTotal: ${$('#tot2').textContent}\nPago: ${$('#pago').value}`;
+ const n=$('#nom').value.trim(),d=$('#dir').value.trim(),o=$('#obs').value.trim();if(n)t+=`\nNombre: ${n}`;if(d)t+=`\nDirección: ${d}`;if(o)t+=`\nAclaraciones: ${o}`;
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank')};
+chips();render();
+</script>
+</body>
+</html>
